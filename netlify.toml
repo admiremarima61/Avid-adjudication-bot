@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The app (a single static index.html plus one Netlify Function) is committed
+# as avid-judgebot-netlify.zip. The build extracts it into site/ and publishes that.
+[build]
+  command = "rm -rf site && unzip -o -q avid-judgebot-netlify.zip -d site"
+  publish = "site"
+  functions = "site/netlify/functions"
+
+# Same rewrite as the netlify.toml inside the archive: the app calls /api/<action>.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
